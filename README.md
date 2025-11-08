@@ -231,26 +231,25 @@ Dibuat dengan ❤️ untuk komunitas developer Indonesia.
 - 📧 Email: ganipohan28@gmail.com
 - 🐙 GitHub: [@ganipohan](https://github.com/ganipohan) 
 
-## 📞 Support
+## 📞 Dukungan
 
-Need help? Here's how to get support:
+Butuh bantuan? Berikut cara mendapatkan dukungan:
 
-- 📖 **Documentation:** [Read the full docs](https://github.com/ganipohan/agani-id-formatter#readme)
-- 🐛 **Bug Reports:** [Open an issue](https://github.com/ganipohan/agani-id-formatter/issues)
-- 💬 **Questions:** [GitHub Discussions](https://github.com/ganipohan/agani-id-formatter/discussions)
+- 📖 **Dokumentasi:** [Baca dokumentasi lengkap di repository](https://github.com/ganipohan/agani-id-formatter#readme)
+- 🐛 **Lapor Bug:** [Buat issue baru di GitHub jika menemukan masalah](https://github.com/ganipohan/agani-id-formatter/issues) 
 - 📧 **Email:** ganipohan28@gmail.com
 
 ## ⭐ Star History
 
-If you find this project useful, please consider giving it a star on GitHub! ⭐
+Jika project ini bermanfaat, kamu bisa memberikan ⭐ di GitHub untuk membantu pengembangan.
 
-## 🎉 Show Your Support
+## 🎉 Dukung Project Ini
 
-If you like this project:
+Jika kamu menyukai project ini:
 
-- ⭐ Star the repository on GitHub
-- 🐦 Tweet about it
-- 📝 Write a blog post
+- ⭐ Beri bintang untuk repository di GitHub
+- 🐦 Bagikan di media sosial
+- 📝 Tulis blog atau review tentang penggunaannya
 - 💰 [Buy me a coffee](https://ko-fi.com/aganipohan)
 
 ---
