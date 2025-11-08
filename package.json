@@ -1,0 +1,38 @@
+{
+  "name": "agani-id-formatter",
+  "version": "1.0.0",
+  "description": "Indonesian formatting utilities for common data types (Rupiah, Phone, NIK, NPWP, Dates, etc.)",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "indonesia",
+    "indonesian",
+    "formatter",
+    "rupiah",
+    "currency",
+    "phone",
+    "nik",
+    "npwp",
+    "date",
+    "format",
+    "utility",
+    "helper",
+    "id",
+    "locale"
+  ],
+  "author": "Abdul Gani Pohan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ganipohan/agani-id-formatter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ganipohan/agani-id-formatter/issues"
+  },
+  "homepage": "https://github.com/ganipohan/agani-id-formatter#readme",
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}

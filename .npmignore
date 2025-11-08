@@ -1,0 +1,33 @@
+# Development files
+test.js
+*.test.js
+demo.html
+.vscode/
+.idea/
+.git/
+.gitignore
+
+# Documentation
+docs/
+examples/
+
+# CI/CD
+.github/
+.travis.yml
+.circleci/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

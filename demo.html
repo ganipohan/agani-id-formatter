@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agani ID Formatter - Demo & Testing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: black;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .demo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .demo-card h3 {
+            color: #111112;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .demo-card .icon {
+            font-size: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 1.1rem;
+            color: #333;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .result.valid {
+            border-left-color: #28a745;
+        }
+
+        .result.invalid {
+            border-left-color: #dc3545;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .status-badge.valid {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.invalid {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .footer {
+            text-align: center;
+            color: black;
+            margin-top: 40px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇮🇩 Agani ID Formatter</h1>
+            <p>Demo & Testing - Indonesian Formatting Utilities</p>
+        </div>
+
+        <div class="demo-grid">
+            <!-- Format Rupiah -->
+            <div class="demo-card">
+                <h3><span class="icon">💰</span> Format Rupiah</h3>
+                <div class="input-group">
+                    <label>Masukkan Angka:</label>
+                    <input type="number" id="rupiah-input" placeholder="15000" value="15000">
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rupiah-prefix" checked>
+                    <label for="rupiah-prefix">Dengan prefix "Rp"</label>
+                </div>
+                <div class="result" id="rupiah-result">
+                    <div class="result-label">Hasil:</div>
+                    <div class="result-value">Rp 15.000</div>
+                </div>
+            </div>
+
+            <!-- Parse Rupiah -->
+            <div class="demo-card">
+                <h3><span class="icon">🔢</span> Parse Rupiah</h3>
+                <div class="input-group">
+                    <label>Masukkan Format Rupiah:</label>
+                    <input type="text" id="parse-input" placeholder="Rp 15.000" value="Rp 15.000">
+                </div>
+                <div class="result" id="parse-result">
+                    <div class="result-label">Hasil (Number):</div>
+                    <div class="result-value">15000</div>
+                </div>
+            </div>
+
+            <!-- Format Phone -->
+            <div class="demo-card">
+                <h3><span class="icon">📱</span> Format Nomor Telepon</h3>
+                <div class="input-group">
+                    <label>Masukkan Nomor HP:</label>
+                    <input type="text" id="phone-input" placeholder="08123456789" value="08123456789">
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="phone-plus" checked>
+                    <label for="phone-plus">Dengan prefix "+"</label>
+                </div>
+                <div class="result" id="phone-result">
+                    <div class="result-label">Hasil:</div>
+                    <div class="result-value">+628123456789</div>
+                </div>
+            </div>
+
+            <!-- Validate NIK -->
+            <div class="demo-card">
+                <h3><span class="icon">🆔</span> Validasi & Format NIK</h3>
+                <div class="input-group">
+                    <label>Masukkan NIK (16 digit):</label>
+                    <input type="text" id="nik-input" placeholder="3201012801990001" value="3201012801990001" maxlength="16">
+                </div>
+                <div class="result valid" id="nik-result">
+                    <div class="result-label">Status:</div>
+                    <span class="status-badge valid">✓ Valid</span>
+                    <div class="result-label" style="margin-top: 10px;">Format:</div>
+                    <div class="result-value">3201 0128 0199 0001</div>
+                </div>
+            </div>
+
+            <!-- Validate NPWP -->
+            <div class="demo-card">
+                <h3><span class="icon">💼</span> Validasi & Format NPWP</h3>
+                <div class="input-group">
+                    <label>Masukkan NPWP (15 digit):</label>
+                    <input type="text" id="npwp-input" placeholder="012345678901000" value="012345678901000" maxlength="20">
+                </div>
+                <div class="result valid" id="npwp-result">
+                    <div class="result-label">Status:</div>
+                    <span class="status-badge valid">✓ Valid</span>
+                    <div class="result-label" style="margin-top: 10px;">Format:</div>
+                    <div class="result-value">01.234.567.8-901.000</div>
+                </div>
+            </div>
+
+            <!-- Format Date -->
+            <div class="demo-card">
+                <h3><span class="icon">📅</span> Format Tanggal Indonesia</h3>
+                <div class="input-group">
+                    <label>Pilih Tanggal:</label>
+                    <input type="date" id="date-input" value="2024-01-15">
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="date-day">
+                    <label for="date-day">Dengan nama hari</label>
+                </div>
+                <div class="result" id="date-result">
+                    <div class="result-label">Hasil:</div>
+                    <div class="result-value">15 Januari 2024</div>
+                </div>
+            </div>
+
+            <!-- Validate Postal Code -->
+            <div class="demo-card">
+                <h3><span class="icon">📮</span> Validasi Kode Pos</h3>
+                <div class="input-group">
+                    <label>Masukkan Kode Pos (5 digit):</label>
+                    <input type="text" id="postal-input" placeholder="12345" value="12345" maxlength="5">
+                </div>
+                <div class="result valid" id="postal-result">
+                    <div class="result-label">Status:</div>
+                    <span class="status-badge valid">✓ Valid</span>
+                </div>
+            </div>
+
+            <!-- Format Bank Account -->
+            <div class="demo-card">
+                <h3><span class="icon">🏦</span> Format Nomor Rekening</h3>
+                <div class="input-group">
+                    <label>Masukkan Nomor Rekening:</label>
+                    <input type="text" id="bank-input" placeholder="1234567890" value="1234567890">
+                </div>
+                <div class="result" id="bank-result">
+                    <div class="result-label">Hasil:</div>
+                    <div class="result-value">1234-5678-90</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💻 Agani ID Formatter v1.0.0 | Made with ❤️ for Indonesian Developers</p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // COPY PASTE CODE FROM index.js HERE
+        // ============================================
+        
+        function formatRupiah(amount, withPrefix = true) {
+            const numAmount = typeof amount === 'string' ? parseFloat(amount.replace(/[^0-9,-]/g, '')) : amount;
+            if (isNaN(numAmount)) return withPrefix ? 'Rp 0' : '0';
+            const formatted = Math.abs(numAmount).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            const prefix = withPrefix ? 'Rp ' : '';
+            const sign = numAmount < 0 ? '-' : '';
+            return `${sign}${prefix}${formatted}`;
+        }
+
+        function formatPhone(phone, withPlus = true) {
+            let cleaned = phone.replace(/[^0-9]/g, '');
+            if (cleaned.startsWith('0')) {
+                cleaned = '62' + cleaned.substring(1);
+            } else if (!cleaned.startsWith('62')) {
+                cleaned = '62' + cleaned;
+            }
+            return withPlus ? `+${cleaned}` : cleaned;
+        }
+
+        function validateNIK(nik) {
+            if (typeof nik !== 'string') return false;
+            const cleaned = nik.replace(/[^0-9]/g, '');
+            if (cleaned.length !== 16) return false;
+            const provinceCode = cleaned.substring(0, 2);
+            const birthDate = cleaned.substring(6, 8);
+            const birthMonth = cleaned.substring(8, 10);
+            const province = parseInt(provinceCode);
+            let date = parseInt(birthDate);
+            const month = parseInt(birthMonth);
+            if (province < 11 || province > 92) return false;
+            if (date > 40) date -= 40;
+            if (date < 1 || date > 31) return false;
+            if (month < 1 || month > 12) return false;
+            return true;
+        }
+
+        function validateNPWP(npwp) {
+            if (typeof npwp !== 'string') return false;
+            const cleaned = npwp.replace(/[^0-9]/g, '');
+            if (cleaned.length !== 15 && cleaned.length !== 16) return false;
+            return /^[0-9]{15,16}$/.test(cleaned);
+        }
+
+        function formatNPWP(npwp) {
+            const cleaned = npwp.replace(/[^0-9]/g, '');
+            if (cleaned.length < 15) return npwp;
+            return `${cleaned.substring(0, 2)}.${cleaned.substring(2, 5)}.${cleaned.substring(5, 8)}.${cleaned.substring(8, 9)}-${cleaned.substring(9, 12)}.${cleaned.substring(12, 15)}`;
+        }
+
+        function formatDate(date, withDay = false) {
+            const d = date instanceof Date ? date : new Date(date);
+            if (isNaN(d.getTime())) return '';
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            const dayName = days[d.getDay()];
+            const day = d.getDate();
+            const month = months[d.getMonth()];
+            const year = d.getFullYear();
+            return withDay ? `${dayName}, ${day} ${month} ${year}` : `${day} ${month} ${year}`;
+        }
+
+        function formatNIK(nik) {
+            const cleaned = nik.replace(/[^0-9]/g, '');
+            if (cleaned.length !== 16) return nik;
+            return `${cleaned.substring(0, 4)} ${cleaned.substring(4, 8)} ${cleaned.substring(8, 12)} ${cleaned.substring(12, 16)}`;
+        }
+
+        function parseRupiah(rupiah) {
+            if (typeof rupiah === 'number') return rupiah;
+            const cleaned = rupiah.replace(/[^0-9,-]/g, '').replace(',', '.');
+            return parseFloat(cleaned) || 0;
+        }
+
+        function validatePostalCode(postalCode) {
+            if (typeof postalCode !== 'string') return false;
+            const cleaned = postalCode.replace(/[^0-9]/g, '');
+            return cleaned.length === 5 && /^[0-9]{5}$/.test(cleaned);
+        }
+
+        function formatBankAccount(accountNumber) {
+            const cleaned = accountNumber.replace(/[^0-9]/g, '');
+            if (cleaned.length <= 4) return cleaned;
+            if (cleaned.length <= 8) return `${cleaned.substring(0, 4)}-${cleaned.substring(4)}`;
+            return `${cleaned.substring(0, 4)}-${cleaned.substring(4, 8)}-${cleaned.substring(8)}`;
+        }
+
+        // ============================================
+        // DEMO HANDLERS
+        // ============================================
+
+        // Format Rupiah
+        const rupiahInput = document.getElementById('rupiah-input');
+        const rupiahPrefix = document.getElementById('rupiah-prefix');
+        const rupiahResult = document.getElementById('rupiah-result');
+
+        function updateRupiah() {
+            const value = rupiahInput.value;
+            const withPrefix = rupiahPrefix.checked;
+            const result = formatRupiah(value, withPrefix);
+            rupiahResult.querySelector('.result-value').textContent = result;
+        }
+
+        rupiahInput.addEventListener('input', updateRupiah);
+        rupiahPrefix.addEventListener('change', updateRupiah);
+
+        // Parse Rupiah
+        const parseInput = document.getElementById('parse-input');
+        const parseResult = document.getElementById('parse-result');
+
+        function updateParse() {
+            const value = parseInput.value;
+            const result = parseRupiah(value);
+            parseResult.querySelector('.result-value').textContent = result;
+        }
+
+        parseInput.addEventListener('input', updateParse);
+
+        // Format Phone
+        const phoneInput = document.getElementById('phone-input');
+        const phonePlus = document.getElementById('phone-plus');
+        const phoneResult = document.getElementById('phone-result');
+
+        function updatePhone() {
+            const value = phoneInput.value;
+            const withPlus = phonePlus.checked;
+            const result = formatPhone(value, withPlus);
+            phoneResult.querySelector('.result-value').textContent = result;
+        }
+
+        phoneInput.addEventListener('input', updatePhone);
+        phonePlus.addEventListener('change', updatePhone);
+
+        // Validate NIK
+        const nikInput = document.getElementById('nik-input');
+        const nikResult = document.getElementById('nik-result');
+
+        function updateNIK() {
+            const value = nikInput.value;
+            const isValid = validateNIK(value);
+            const formatted = formatNIK(value);
+            
+            nikResult.className = isValid ? 'result valid' : 'result invalid';
+            nikResult.innerHTML = `
+                <div class="result-label">Status:</div>
+                <span class="status-badge ${isValid ? 'valid' : 'invalid'}">
+                    ${isValid ? '✓ Valid' : '✗ Tidak Valid'}
+                </span>
+                <div class="result-label" style="margin-top: 10px;">Format:</div>
+                <div class="result-value">${formatted}</div>
+            `;
+        }
+
+        nikInput.addEventListener('input', updateNIK);
+
+        // Validate NPWP
+        const npwpInput = document.getElementById('npwp-input');
+        const npwpResult = document.getElementById('npwp-result');
+
+        function updateNPWP() {
+            const value = npwpInput.value;
+            const isValid = validateNPWP(value);
+            const formatted = formatNPWP(value);
+            
+            npwpResult.className = isValid ? 'result valid' : 'result invalid';
+            npwpResult.innerHTML = `
+                <div class="result-label">Status:</div>
+                <span class="status-badge ${isValid ? 'valid' : 'invalid'}">
+                    ${isValid ? '✓ Valid' : '✗ Tidak Valid'}
+                </span>
+                <div class="result-label" style="margin-top: 10px;">Format:</div>
+                <div class="result-value">${formatted}</div>
+            `;
+        }
+
+        npwpInput.addEventListener('input', updateNPWP);
+
+        // Format Date
+        const dateInput = document.getElementById('date-input');
+        const dateDay = document.getElementById('date-day');
+        const dateResult = document.getElementById('date-result');
+
+        function updateDate() {
+            const value = dateInput.value;
+            const withDay = dateDay.checked;
+            const result = formatDate(value, withDay);
+            dateResult.querySelector('.result-value').textContent = result;
+        }
+
+        dateInput.addEventListener('input', updateDate);
+        dateDay.addEventListener('change', updateDate);
+
+        // Validate Postal Code
+        const postalInput = document.getElementById('postal-input');
+        const postalResult = document.getElementById('postal-result');
+
+        function updatePostal() {
+            const value = postalInput.value;
+            const isValid = validatePostalCode(value);
+            
+            postalResult.className = isValid ? 'result valid' : 'result invalid';
+            postalResult.innerHTML = `
+                <div class="result-label">Status:</div>
+                <span class="status-badge ${isValid ? 'valid' : 'invalid'}">
+                    ${isValid ? '✓ Valid' : '✗ Tidak Valid'}
+                </span>
+            `;
+        }
+
+        postalInput.addEventListener('input', updatePostal);
+
+        // Format Bank Account
+        const bankInput = document.getElementById('bank-input');
+        const bankResult = document.getElementById('bank-result');
+
+        function updateBank() {
+            const value = bankInput.value;
+            const result = formatBankAccount(value);
+            bankResult.querySelector('.result-value').textContent = result;
+        }
+
+        bankInput.addEventListener('input', updateBank);
+    </script>
+</body>
+</html>
